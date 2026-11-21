@@ -18,6 +18,7 @@ section{margin:56px 0}
 h2{font-size:28px;line-height:1.25;margin:0 0 16px;text-align:center;font-weight:700}
 h3{font-size:18px;margin:24px 0 6px}
 .abstract{text-align:justify;hyphens:auto}
+.revision{border:1px solid #e0b252;background:#fff8e6;border-radius:8px;padding:14px 18px;margin:8px auto 28px}.revision p{margin:0;font-size:15px;line-height:1.55}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:40px 0}
 .tile{background:var(--soft);border-radius:14px;padding:18px 16px}
 .tv{font-size:32px;font-weight:700;line-height:1.1;color:var(--ours)}
