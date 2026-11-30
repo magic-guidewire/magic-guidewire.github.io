@@ -1,13 +1,11 @@
-# MAGIC project page
+# GLIMPSE project page
 
-Static research page for **MAGIC — Magnetic Actuation for Guidewire Intelligent Control**.
-
-Live site: https://magic-guidewire.github.io
-
-Repository: https://github.com/magic-guidewire/magic-guidewire.github.io
+Static research page for **GLIMPSE — Guidewire Localization by IMaging at Pivotal Steering Events**: how many X-ray frames an autonomous magnetic guidewire needs, and where,
+studied in SOFA simulations of patient-derived vascular anatomy. The page is rebuilt from pre-registered judgements as the study
+progresses (builder: `tools/build_site_20261130.py` in the simulation repository).
 
 Local preview:
 
 ```powershell
-python -m http.server 8765 --directory site
+python -m http.server 8765
 ```
