@@ -49,6 +49,10 @@ than in replay (13–14 per passage) and did not beat the geometric bend rule.</
 <p>The schedules above were designed and compared on development routes. A single pre-registered validation on 42 routes from patients never used for design is running; its results will appear here once it is complete.</p>
 </section>
 
+<section><h2>Single-plane X-ray frames</h2>
+<p>Real fluoroscopy is a single-plane projection: a frame shows the tip in the image plane, not its depth. We re-ran the bend rule and continuous imaging with noisy 2-D frames (0.5 mm per axis, one fixed working projection per route; the controller registers the image point to its own 3-D roadmap and takes the depth from the centreline). With about 18 frames at sharp bends, 19 and 19 of 24 routes are reached at 20 and 80 mT (3-D frames: 20 and 20); with continuous 2-D imaging, 20 and 20 (3-D: 21 and 23). Under projection the sparse bend schedule stays close to continuous imaging. The cost of projection is not mis-registration along the route (median arc-length error below 0.5 mm) but depth: the new failures follow runs of several-millimetre out-of-plane tip offsets inside sharp bends, which a single fixed plane cannot see. Choosing the view at those bends (a second plane, or a local working projection) is being tested.</p>
+</section>
+
 <section><h2>How much field is needed</h2>
 <p>With continuous imaging and the reference steering controller, reach on 24 development routes is 24/24 at 80 mT, 24/24 at 40 mT and
 22/24 at 20 mT; on 12 long arch routes 11, 10 and 6 of 12. On another 77 routes from
