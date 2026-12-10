@@ -33,3 +33,4 @@ tr.hl td{font-weight:600;background:#eef4fc}
 .muted{color:var(--muted)}.small{font-size:13.5px}
 footer{max-width:920px;margin:72px auto 0;padding:28px 20px 56px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
 @media (max-width:760px){.abstract{text-align:left}.tiles{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.hero{padding-top:48px}h2{font-size:24px}.tv{font-size:26px}}
+.eq{font-family:Georgia,'Times New Roman',serif;font-style:italic;text-align:center;margin:10px 0;color:var(--ink2)}
