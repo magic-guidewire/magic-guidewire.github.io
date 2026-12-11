@@ -1,4 +1,4 @@
-// Hero background (GLIMPSE): drifting vessel-like curves; a tip (orange) travels along one of them while the robot's
+// Hero background (Dark Reckoning): drifting vessel-like curves; a tip (orange) travels along one of them while the robot's
 // dead-reckoned estimate (teal ring) drifts away; every ~2 s an X-ray frame (blue pulse) snaps the estimate back.
 (function () {
   const cv = document.getElementById('hero-canvas'); if (!cv) return;
