@@ -1,8 +1,8 @@
 # Dark Reckoning project page
 
-Static research page for **Dark Reckoning — How few X-ray frames does an autonomous magnetic guidewire need?**: how many X-ray frames an autonomous magnetic guidewire needs, and what it must carry between frames,
-studied in SOFA simulations of patient-derived vascular anatomy. The page is rebuilt from pre-registered judgements as the study
-progresses (builder: `tools/build_site_20261210.py` in the simulation repository).
+Static research page for **Dark Reckoning — How often must a magnetic guidewire robot observe its tip?**
+
+The SOFA simulations compare observation schedules, branch outcomes, tracking and contact across patient-derived routes. The page includes pre-registered experiments and labelled post hoc analyses of paired passages.
 
 Local preview:
 
