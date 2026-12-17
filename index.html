@@ -72,16 +72,32 @@ between frames the robot advances its estimate by the commanded insertion and ca
 </section>
 
 <section id="noisy-observations"><h2>Noisy and delayed observations</h2>
-<p class="lead">At 80 mT, we added 1 mm per-axis position noise, a 216 ms delay, and a 3 mm offset between the roadmap and lumen on all 57 confirmation routes. Progress was registered only when an observation arrived. Commanded insertion advanced the estimate from acquisition time to delivery.</p>
-<div class="tablewrap"><table><caption>Verified targets out of 57 under nominal and perturbed observations</caption><thead><tr><th scope="col">Schedule and correction</th><th scope="col">Nominal</th><th scope="col">Perturbed</th></tr></thead><tbody>
-<tr><th scope="row">Every control step</th><td>53</td><td>50</td></tr>
-<tr><th scope="row">0.972 s, hold</th><td>51</td><td>44</td></tr>
-<tr><th scope="row">1.944 s, hold</th><td>42</td><td>46</td></tr>
-<tr><th scope="row">1.944 s, observer</th><td>38</td><td>41</td></tr>
-<tr><th scope="row">Uncertainty trigger</th><td>43</td><td>37</td></tr>
+<p class="lead">With the strongest perturbations, the guidewire reached 45 of 57 targets with feedback at every step, 30 with a held correction every 1.944 s and 37 with adaptive decay at the same interval.</p>
+<p>We used the same 57 routes from 22 confirmation patients at 80 mT equivalent. Moderate perturbations combined 1 mm per-axis Gaussian noise, a 216 ms delay and a fixed 3 mm roadmap translation. The severe condition used 2 mm, 324 ms and 5 mm. Each route shared its translation and noise seed across schedules within a condition. At delivery, the controller advanced the estimate from acquisition using commanded insertion. Nominal observations used tracked progress, so comparisons across conditions also change how the tip is registered.</p>
+<div class="tablewrap"><table><caption>Verified arrivals out of 57. Only the three shared schedules were tested under severe perturbation.</caption><thead><tr><th scope="col">Schedule and correction</th><th scope="col">Nominal</th><th scope="col">Moderate</th><th scope="col">Severe</th></tr></thead><tbody>
+<tr><th scope="row">Every control step</th><td>53</td><td>50</td><td>45</td></tr>
+<tr><th scope="row">0.972 s, hold</th><td>51</td><td>44</td><td>Not tested</td></tr>
+<tr><th scope="row">1.944 s, hold</th><td>42</td><td>46</td><td>30</td></tr>
+<tr><th scope="row">1.944 s, adaptive decay</th><td>38</td><td>41</td><td>37</td></tr>
+<tr><th scope="row">Uncertainty trigger</th><td>43</td><td>37</td><td>Not tested</td></tr>
 </tbody></table></div>
-<p>The one-second schedule used a median of 51 observations versus 912 at every control step. It gained one target and lost seven (patient-level sign-flip <i>p</i> = 0.109). Across the 22 patients, the mean paired change in reach was −12.1 percentage points (95% patient bootstrap interval −25.0 to 0.0). At 1.944 s, the observer lowered median lateral P90 from 8.79 to 5.79 mm. It gained five targets and lost ten.</p>
-<p>The nominal runs include a continuously tracked progress coordinate at each frame. The perturbed runs combine time-stamped 3D position measurements with registration at the observation times.</p>
+<p>Under moderate perturbation, the 0.972 s hold used a median of 51 observations versus 912 at every step. It gained one target and lost seven, missing the prespecified four-route limit. The patient-weighted difference was −12.1 percentage points (95% interval −25.0 to 0.0).</p>
+<h3>What changes at the same frame interval?</h3>
+<p>At 1.944 s, adaptive decay met the prespecified lateral-error criterion in both conditions. Under moderate perturbation it gained five targets and lost ten against hold. Under severe perturbation it reduced lateral error P90 on 55 of 57 routes, gained 14 targets and lost seven. The route-level comparison of arrivals was inconclusive (two-sided McNemar <i>p</i> = 0.189).</p>
+<p>In a post hoc analysis giving each patient equal weight, mean lateral P90 decreased for 21 of 22 patients. One route stopped for penetration with both policies and its P90 rose by 37.23 mm. The average change across patients was −1.29 mm (95% patient bootstrap interval −2.68 to +0.85 mm). Arrival changed by +14.4 percentage points (95% patient bootstrap interval +0.8 to +28.8, exact two-sided patient sign-flip <i>p</i> = 0.072).</p>
+<div class="tablewrap"><table><caption>Severe perturbation. Every stop remains in the results. Force is peak normal load on the magnetic head.</caption><thead><tr><th scope="col">Feedback</th><th scope="col">Off route</th><th scope="col">Stalls</th><th scope="col">Penetration stops</th><th scope="col">Median lateral P90</th><th scope="col">Median peak</th><th scope="col">Worst peak</th></tr></thead><tbody>
+<tr><th scope="row">Every step</th><td>8</td><td>2</td><td>2</td><td>5.49 mm</td><td>6.36 mN</td><td>73.81 mN</td></tr>
+<tr><th scope="row">Hold</th><td>20</td><td>5</td><td>2</td><td>8.48 mm</td><td>11.00 mN</td><td>32.06 mN</td></tr>
+<tr><th scope="row">Decay</th><td>18</td><td>1</td><td>1</td><td>6.60 mm</td><td>7.99 mN</td><td>78.70 mN</td></tr>
+</tbody></table></div>
+<h3>Why the motion ranking changes</h3>
+<p>We compared tip motion over the same commanded distance for all nine shared runs on each route. The 1.944 s hold had lower RMS acceleration than every-step feedback on 56 of 57 routes under severe perturbation. Its P95 displacement per step was still 1.55 times as large on a patient-weighted geometric basis.</p>
+<div class="tablewrap"><table><caption>Median RMS tip acceleration in mm/s², matched insertion, post hoc</caption><thead><tr><th scope="col">Feedback</th><th scope="col">Nominal</th><th scope="col">Moderate</th><th scope="col">Severe</th></tr></thead><tbody>
+<tr><th scope="row">Every step</th><td>9.9</td><td>102.0</td><td>100.7</td></tr>
+<tr><th scope="row">1.944 s, hold</th><td>48.5</td><td>52.6</td><td>52.1</td></tr>
+<tr><th scope="row">1.944 s, adaptive decay</th><td>28.8</td><td>33.5</td><td>37.4</td></tr>
+</tbody></table></div>
+<p>The every-step controller moved more abruptly under perturbed observations. The held controller changed much less. Noise, delay, translation and the registration procedure varied together, so these runs cannot isolate their individual effects.</p>
 </section>
 
 <section id="motion">
