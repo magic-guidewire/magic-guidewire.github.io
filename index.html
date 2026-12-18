@@ -96,6 +96,18 @@ between frames the robot advances its estimate by the commanded insertion and ca
 <h3>How much does the progress tracker matter?</h3>
 <p>The original error measures distance to a point tracked within 10 mm of the previous progress estimate. Near a bend this local search can remain on an earlier segment. On one two-move run the last coordinate from the error tracker was 165.2 mm. The controller estimated 245.7 mm and the nearest segment gave 245.7 mm. Arrival uses a separate simulator progress check. The full-run P90 was 38.22 mm with the tracker and 4.73 mm by distance to the nearest segment. The latter measures geometric proximity and cannot tell which branch the tip followed. We retain both measures and all stops.</p>
 <p>In a separate post hoc check of the 42 test routes above, halving the interval still reduced lateral P90 on all 42. The patient-weighted geometric ratio was 0.579 using tracked progress and 0.581 using the nearest segment. Tip acceleration comes directly from simulated 3D coordinates.</p>
+<h3 id="slew">Smoothing the field the actuator can request</h3>
+<p>On the same six development routes, we held observation spacing at nine steps (2.43 mm) and changed the field sent by the predictive controller. We predicted nine 20 mT targets from each tip observation and commanded insertion. After the first cycle, L limits the change from each preceding request to 1.50 mT. S fits a sequence that balances squared target error and four times squared changes, starting at the last request. Its endpoint is free and field magnitude may fall below 20 mT. Applied fields were recorded separately.</p>
+<table>
+<caption>Six patients, one route each. All 18 passages reached the target. Frames are totals. Other entries are arithmetic route means.</caption>
+<thead><tr><th scope="col">MPC field plan</th><th scope="col">Frames</th><th scope="col">Tip RMS acceleration (mm/s²)</th><th scope="col">P95 step (mm)</th><th scope="col">Tracked P90 (mm)</th><th scope="col">Nearest P90 (mm)</th><th scope="col">Peak (mN)</th><th scope="col">Impulse (mN s)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unshaped</th><td>501</td><td>19.94</td><td>0.388</td><td>3.374</td><td>3.315</td><td>3.10</td><td>30.10</td></tr>
+<tr><th scope="row">Smooth then limit</th><td>502</td><td>10.73</td><td>0.349</td><td>3.370</td><td>3.318</td><td>3.14</td><td>30.05</td></tr>
+<tr><th scope="row">Limit then smooth</th><td>502</td><td>9.76</td><td>0.348</td><td>3.369</td><td>3.305</td><td>2.84</td><td>29.98</td></tr>
+</tbody></table>
+<p>For motion we used common complete nine-step cycles and left out the first two. This changes the unshaped estimate relative to the preceding 18-step comparison. Peak force and impulse cover the entire run. Smoothing the limited requests lowered RMS acceleration on all six routes versus unshaped MPC (paired geometric ratio 0.460, 95% patient bootstrap interval 0.401–0.540). Reversing the order retained most of the gain. The limit-first to smooth-first ratio was 0.935, with one near tie. Corresponding ratios for RMS increments in the applied field were 0.610 and 0.936. Mean applied amplitudes were 19.97, 19.97 and 19.96 mT respectively. The largest peak fell from 5.72 to 5.10 mN versus unshaped MPC. Omitting the last 40 steps gave slightly higher tracked P90 (3.36 versus 3.34 mm).</p>
+<p>Tracker-assisted every-step feedback used 4,491 frames on these routes and had access to progress throughout. With 502 frames, the limit-first controller still had 15.6% higher RMS acceleration and 14.4% higher P95 step on the common cycles of that comparison. These six patients were used during development.</p>
 </section>
 
 <section id="noisy-observations"><h2>Noisy and delayed observations</h2>
