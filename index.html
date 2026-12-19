@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dark Reckoning — How often must a magnetic guidewire robot observe its tip?</title>
+  <title>Dark Reckoning — Separating Sensing and Field Updates in Magnetic Guidewire Steering</title>
   <meta name="description" content="Dark Reckoning explores how observation frequency changes branch selection, tracking error and contact forces in simulated magnetic guidewire navigation across patient-derived routes.">
   <link rel="stylesheet" href="styles.css?v=94a80b87">
 </head>
@@ -13,7 +13,7 @@
   <div class="hero-inner">
     <p class="eyebrow">Simulation study · SOFA discrete elastic rod · 155 routes from 54 patient-derived vascular models</p>
     <h1>Dark Reckoning</h1>
-    <p class="meta">How often must a magnetic guidewire robot observe its tip?</p>
+    <p class="meta">Separating Sensing and Field Updates in Magnetic Guidewire Steering</p>
     <p class="hero-legend"><span class="dot tip"></span> true tip &nbsp; <span class="dot est"></span> robot's estimate &nbsp; <span class="dot flash"></span> simulated frame</p>
     <div class="links"><a class="btn" href="https://github.com/universeleaf/SOFA-magnetic-simulation">Code</a><a class="btn ghost" href="#demos">Watch the demos</a><span class="btn ghost">Paper · in preparation</span></div>
   </div>
@@ -152,6 +152,7 @@ between frames the robot advances its estimate by the commanded insertion and ca
 <tr><th scope="row">Keep the first correction</th><td>No</td><td>4.20</td><td>0.283</td><td>0.183</td><td>3.34</td></tr>
 <tr><th scope="row">Execute the planned second correction</th><td>No</td><td>28.41</td><td>0.383</td><td>0.385</td><td>3.93</td></tr>
 <tr><th scope="row">Predict and replan</th><td>No</td><td>29.61</td><td>0.390</td><td>0.393</td><td>3.96</td></tr>
+<tr><th scope="row">Predict, replan and smooth once</th><td>No</td><td>17.98</td><td>0.340</td><td>0.353</td><td>3.86</td></tr>
 <tr><th scope="row">Observe and replan</th><td>Yes</td><td>21.92</td><td>0.286</td><td>0.137</td><td>2.95</td></tr>
 <tr><th scope="row">Observe, replan and smooth once</th><td>Yes</td><td>9.86</td><td>0.266</td><td>0.119</td><td>2.91</td></tr>
 </tbody></table></div>
@@ -188,6 +189,41 @@ between frames the robot advances its estimate by the commanded insertion and ca
 <tr data-bend="vmr0240_lt_car"><th scope="row" class="left">vmr0240_lt_car</th><td>4.954</td><td>9.384</td><td>10.681</td><td>6.580</td><td>6.521</td><td>-4.101</td><td>1.808</td></tr>
 </tbody></table></div>
 <p>On 0240 the new frame gave the largest distance gain (4.10 mm) and also the largest absolute rise in RMS acceleration. Peak head force fell on seven routes and tied on 15. Mean wall impulse was 0.351 versus 0.462 mN s. These loads describe the intervention window only.</p>
+</details>
+<h3 id="shaped-feedback">Does smoothing preserve the benefit of seeing the tip?</h3>
+<p><strong>With both controllers smoothed, a new frame left the tip closer to the path on all 22 routes.</strong> We completed a two-by-two comparison by applying the same filter to the prediction-only plan. We reused the three earlier runs for each patient. Each controller replanned three moves, with the same history up to the bend. Within each row below, the nominal field requests matched exactly before filtering.</p>
+<div class="tablewrap"><table><caption>One 0.486 s window per patient. End distances are means to the nearest route segment. RMS ratios are geometric means of within-patient ratios.</caption><thead><tr><th scope="col">Input at bend</th><th scope="col">Raw distance (mm)</th><th scope="col">Smoothed distance (mm)</th><th scope="col">RMS acceleration, smoothed / raw</th></tr></thead>
+<tbody><tr><th scope="row">New observation</th><td>2.948</td><td>2.910</td><td>0.431</td></tr>
+<tr><th scope="row">Model prediction</th><td>3.961</td><td>3.863</td><td>0.559</td></tr></tbody></table></div>
+<p>At the start the tip was 2.788 mm from the path on average. The advantage of observing is measured against prediction at the same end time. It was <strong>1.013 mm before smoothing and 0.953 mm after</strong> (95% interval for the latter 0.645–1.328 mm). Smoothing narrowed the advantage by 0.060 mm (0.030–0.093). Both smoothed and raw mean distances exceeded the starting value.</p>
+<p>Smoothing lowered RMS acceleration on every route for each information source. The reduction was larger with a frame. The ratio of the two smoothing ratios was 0.771 (0.707–0.843). The three prespecified tests for shaped distance, the change in distance advantage and the acceleration interaction each gave adjusted p &lt; 0.001. We used two-sided paired sign flips with Holm correction across the three tests and 20,000 paired patient bootstrap draws for the intervals.</p>
+<details><summary>Compare the effect of shaping on each of the 22 bends</summary>
+<div class="tablewrap"><table><caption>Positive distance gains favour seeing the tip. Acceleration ratios below one favour smoothing.</caption>
+<thead><tr><th scope="col">Route</th><th scope="col">Raw gain (mm)</th><th scope="col">Smoothed gain (mm)</th><th scope="col">RMS ratio with a frame</th><th scope="col">RMS ratio with prediction</th></tr></thead><tbody>
+<tr data-factor="vmr0007_carotid"><th scope="row" class="left">vmr0007_carotid</th><td>1.175</td><td>1.091</td><td>0.381</td><td>0.538</td></tr>
+<tr data-factor="vmr0008_carotid"><th scope="row" class="left">vmr0008_carotid</th><td>0.108</td><td>0.101</td><td>0.491</td><td>0.652</td></tr>
+<tr data-factor="vmr0009_carotid"><th scope="row" class="left">vmr0009_carotid</th><td>1.216</td><td>1.120</td><td>0.398</td><td>0.535</td></tr>
+<tr data-factor="vmr0013_subclavian"><th scope="row" class="left">vmr0013_subclavian</th><td>0.430</td><td>0.469</td><td>0.393</td><td>0.729</td></tr>
+<tr data-factor="vmr0015_carotid"><th scope="row" class="left">vmr0015_carotid</th><td>1.401</td><td>1.481</td><td>0.420</td><td>0.709</td></tr>
+<tr data-factor="vmr0016_carotid"><th scope="row" class="left">vmr0016_carotid</th><td>1.522</td><td>1.390</td><td>0.412</td><td>0.488</td></tr>
+<tr data-factor="vmr0017_carotid"><th scope="row" class="left">vmr0017_carotid</th><td>0.135</td><td>0.161</td><td>0.642</td><td>0.980</td></tr>
+<tr data-factor="vmr0021_lcca"><th scope="row" class="left">vmr0021_lcca</th><td>0.517</td><td>0.478</td><td>0.350</td><td>0.404</td></tr>
+<tr data-factor="vmr0022_lsa"><th scope="row" class="left">vmr0022_lsa</th><td>0.571</td><td>0.526</td><td>0.358</td><td>0.446</td></tr>
+<tr data-factor="vmr0025_lsa"><th scope="row" class="left">vmr0025_lsa</th><td>0.894</td><td>0.830</td><td>0.400</td><td>0.484</td></tr>
+<tr data-factor="vmr0026_lcca"><th scope="row" class="left">vmr0026_lcca</th><td>0.640</td><td>0.579</td><td>0.362</td><td>0.410</td></tr>
+<tr data-factor="vmr0095_1010_lcca"><th scope="row" class="left">vmr0095_1010_lcca</th><td>0.066</td><td>0.068</td><td>0.443</td><td>0.826</td></tr>
+<tr data-factor="vmr0096_carotid"><th scope="row" class="left">vmr0096_carotid</th><td>0.728</td><td>0.677</td><td>0.377</td><td>0.412</td></tr>
+<tr data-factor="vmr0147_aorta_lt_sub"><th scope="row" class="left">vmr0147_aorta_lt_sub</th><td>2.174</td><td>2.116</td><td>0.989</td><td>0.680</td></tr>
+<tr data-factor="vmr0148_aorta_lt_carotid"><th scope="row" class="left">vmr0148_aorta_lt_carotid</th><td>1.158</td><td>1.045</td><td>0.410</td><td>0.484</td></tr>
+<tr data-factor="vmr0150_aorta_rt_carotid"><th scope="row" class="left">vmr0150_aorta_rt_carotid</th><td>0.739</td><td>0.684</td><td>0.362</td><td>0.436</td></tr>
+<tr data-factor="vmr0154_aorta_lt_carotid"><th scope="row" class="left">vmr0154_aorta_lt_carotid</th><td>1.450</td><td>1.349</td><td>0.397</td><td>0.518</td></tr>
+<tr data-factor="vmr0159_aorta_lt_carotid"><th scope="row" class="left">vmr0159_aorta_lt_carotid</th><td>1.183</td><td>1.099</td><td>0.376</td><td>0.540</td></tr>
+<tr data-factor="vmr0228_lca"><th scope="row" class="left">vmr0228_lca</th><td>0.319</td><td>0.286</td><td>0.391</td><td>0.408</td></tr>
+<tr data-factor="vmr0234_left_carotid"><th scope="row" class="left">vmr0234_left_carotid</th><td>0.157</td><td>0.151</td><td>0.514</td><td>0.825</td></tr>
+<tr data-factor="vmr0235_lca"><th scope="row" class="left">vmr0235_lca</th><td>1.603</td><td>1.494</td><td>0.379</td><td>0.559</td></tr>
+<tr data-factor="vmr0240_lt_car"><th scope="row" class="left">vmr0240_lt_car</th><td>4.101</td><td>3.783</td><td>0.548</td><td>0.643</td></tr>
+</tbody></table></div>
+<p>With shaping, the measured plan had lower acceleration than the prediction-only plan in 16 of 22 cases (geometric ratio 0.538). Compared with retaining the first correction, it finished closer on 20 routes but had higher acceleration on 21. These comparisons are descriptive. No result from a single bend determines eventual target arrival.</p>
 </details>
 <h3 id="every-step">How close does sparse steering get to every-step feedback?</h3>
 <p><strong>2,185 observations instead of 19,484. One fewer arrival.</strong> We ran the every-step controller on the same 22 routes as the three predictive controllers. Each controller used sampled tip positions, the roadmap and commanded insertion. Every-step feedback aimed from the tip to a point 10 mm ahead. The others replanned every 2.43 mm. This comparison changes both the policy and the sampling interval. The 42 test routes above form a separate study.</p>
