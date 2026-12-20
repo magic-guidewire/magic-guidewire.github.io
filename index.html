@@ -66,6 +66,62 @@ between frames the robot advances its estimate by the commanded insertion and ca
 <h3>Where the extra motion appears</h3>
 <figure class="chart reveal wide"><img src="fig/update_timing.png?v=9bd7e641" alt="Squared acceleration peaks at steps 0 and 9 with nine-step feedback. Forty-one of 42 routes lie above the line of equal RMS acceleration." loading="lazy"><figcaption>Post hoc analysis on common complete 18-step cycles after the first. Left, the fraction of squared acceleration at each step within a cycle. The shading marks the extra observation and the next step. Right, each point is one route. The dashed line marks equal RMS acceleration.</figcaption></figure>
 <p>With a sample every 18 steps, the robot updates at step 0. Sampling every 9 steps adds an update halfway through the cycle. Over the same complete cycles, lateral error P90 fell to 0.58 times its previous value (95% interval 0.52 to 0.64), while RMS acceleration rose to 1.14 times its previous value (1.09 to 1.19). At steps 9 and 10 the share of squared acceleration rose from 6.0% to 26.8%. Mean squared acceleration at these two steps rose on all 42 routes. Its ratio was 7.64 (5.06 to 12.22), compared with 1.02 (0.96 to 1.08) at the other 16 steps. The two schedules also led to different states before each update, so this pattern alone cannot isolate the effect of one command.</p>
+<h3 id="held-update">What happens if we skip just one frame?</h3>
+<p>We returned to the same 42 routes and the original held-offset controller. On each route we selected the midpoint with the sharpest planned bend across 10 mm, between 25% and 70% of nominal progress. All four runs shared the same history up to that point. The robot either refreshed its progress and offset or continued from the last frame. In each case we delivered the raw or smoothed requests over the next nine steps (0.486 s).</p>
+<p><strong>With raw requests, the extra observation raised mean squared acceleration over the first two steps on 41 of 42 routes.</strong> The effect was positive in all 15 patients. The geometric mean of the paired ratios was 20.50 (95% interval 10.99–41.45, adjusted p &lt; 0.001). We averaged log ratios within each patient before giving patients equal weight. The table gives absolute arithmetic means, so dividing its entries answers a different question.</p>
+<div class="tablewrap"><table><caption>One preselected bend per route. Mean squared tip acceleration in mm²/s⁴ for the first two and remaining seven steps. Nine-step RMS in mm/s², final nearest distance in mm, peak head force in mN and wall impulse in mN s.</caption>
+<thead><tr><th scope="col">Midpoint action</th><th scope="col">First 2</th><th scope="col">Last 7</th><th scope="col">RMS</th><th scope="col">Distance</th><th scope="col">Peak</th><th scope="col">Impulse</th></tr></thead>
+<tbody><tr><th scope="row">Skip, raw</th><td>2129.190</td><td>321.069</td><td>19.536</td><td>4.560</td><td>1.037</td><td>0.948</td></tr>
+<tr><th scope="row">Observe, raw</th><td>15277.967</td><td>3194.860</td><td>70.663</td><td>3.407</td><td>1.093</td><td>0.919</td></tr>
+<tr><th scope="row">Skip, smoothed</th><td>2175.668</td><td>268.270</td><td>19.237</td><td>4.489</td><td>1.010</td><td>0.939</td></tr>
+<tr><th scope="row">Observe, smoothed</th><td>14287.660</td><td>1679.634</td><td>60.929</td><td>3.120</td><td>1.025</td><td>0.917</td></tr></tbody></table></div>
+<p>The ratio after smoothing was 14.53. The ratio of ratios was 0.709 (0.454–0.963, adjusted p = 0.052). With smoothing, observing left the tip closer to the route in 26 cases and farther away in 16. The average difference was −1.37 mm (−2.86 to 0.03, adjusted p = 0.096). Only the raw effect passed the three prespecified tests. The intervals use 20,000 patient bootstrap draws. The two-sided exact patient sign-flip tests use Holm adjustment across the three outcomes.</p>
+<details><summary>Inspect all 42 bends, including the opposite effects</summary>
+<div class="tablewrap"><table><caption>First column of effects compares observation with skipping under raw delivery. Interaction below one means smoothing reduced that relative effect. A negative distance difference favours observing under smoothing. The final column compares nine-step RMS with and without smoothing when the robot observed.</caption>
+<thead><tr><th scope="col">Route</th><th scope="col">First 2 ratio</th><th scope="col">Interaction</th><th scope="col">Distance difference (mm)</th><th scope="col">RMS ratio</th></tr></thead><tbody><tr data-hold="vmr0005_lt_carotid"><th class="left" scope="row">vmr0005_lt_carotid</th><td>20.670</td><td>0.957</td><td>1.491</td><td>0.863</td></tr>
+<tr data-hold="vmr0005_rt_carotid_aj"><th class="left" scope="row">vmr0005_rt_carotid_aj</th><td>167.759</td><td>1.850</td><td>-6.764</td><td>0.813</td></tr>
+<tr data-hold="vmr0006_lcca"><th class="left" scope="row">vmr0006_lcca</th><td>1.108</td><td>0.963</td><td>-0.309</td><td>0.996</td></tr>
+<tr data-hold="vmr0006_lsa"><th class="left" scope="row">vmr0006_lsa</th><td>21.168</td><td>0.944</td><td>-2.909</td><td>0.849</td></tr>
+<tr data-hold="vmr0006_rsa"><th class="left" scope="row">vmr0006_rsa</th><td>163.368</td><td>0.564</td><td>-0.640</td><td>0.705</td></tr>
+<tr data-hold="vmr0011_carotid"><th class="left" scope="row">vmr0011_carotid</th><td>18.459</td><td>0.946</td><td>-2.856</td><td>0.858</td></tr>
+<tr data-hold="vmr0011_rt_carotid"><th class="left" scope="row">vmr0011_rt_carotid</th><td>6.143</td><td>0.968</td><td>2.809</td><td>0.964</td></tr>
+<tr data-hold="vmr0011_subclavian"><th class="left" scope="row">vmr0011_subclavian</th><td>29.551</td><td>0.965</td><td>-5.047</td><td>0.840</td></tr>
+<tr data-hold="vmr0012_btrunk"><th class="left" scope="row">vmr0012_btrunk</th><td>23.890</td><td>0.964</td><td>0.239</td><td>0.878</td></tr>
+<tr data-hold="vmr0012_carotid"><th class="left" scope="row">vmr0012_carotid</th><td>34.617</td><td>0.957</td><td>1.644</td><td>0.853</td></tr>
+<tr data-hold="vmr0012_subclavian"><th class="left" scope="row">vmr0012_subclavian</th><td>81.109</td><td>0.904</td><td>3.398</td><td>0.821</td></tr>
+<tr data-hold="vmr0020_carotid"><th class="left" scope="row">vmr0020_carotid</th><td>11.160</td><td>0.924</td><td>-0.467</td><td>0.898</td></tr>
+<tr data-hold="vmr0020_rt_carotid"><th class="left" scope="row">vmr0020_rt_carotid</th><td>2.578</td><td>0.883</td><td>-0.532</td><td>0.932</td></tr>
+<tr data-hold="vmr0020_subclavian"><th class="left" scope="row">vmr0020_subclavian</th><td>17.117</td><td>0.948</td><td>-3.308</td><td>0.858</td></tr>
+<tr data-hold="vmr0023_lsa"><th class="left" scope="row">vmr0023_lsa</th><td>11.665</td><td>0.953</td><td>-6.251</td><td>0.871</td></tr>
+<tr data-hold="vmr0023_rsa"><th class="left" scope="row">vmr0023_rsa</th><td>8.333</td><td>0.943</td><td>-7.013</td><td>0.887</td></tr>
+<tr data-hold="vmr0027_lcca"><th class="left" scope="row">vmr0027_lcca</th><td>12.636</td><td>0.985</td><td>1.762</td><td>0.896</td></tr>
+<tr data-hold="vmr0027_lsa"><th class="left" scope="row">vmr0027_lsa</th><td>12.516</td><td>0.993</td><td>1.773</td><td>0.896</td></tr>
+<tr data-hold="vmr0027_rsa"><th class="left" scope="row">vmr0027_rsa</th><td>12.622</td><td>0.977</td><td>1.694</td><td>0.897</td></tr>
+<tr data-hold="vmr0099_2008_3001_lcca"><th class="left" scope="row">vmr0099_2008_3001_lcca</th><td>112.902</td><td>0.152</td><td>-0.113</td><td>0.442</td></tr>
+<tr data-hold="vmr0099_2008_3001_lsa"><th class="left" scope="row">vmr0099_2008_3001_lsa</th><td>651.970</td><td>0.174</td><td>-0.139</td><td>0.404</td></tr>
+<tr data-hold="vmr0099_2008_3001_rcca"><th class="left" scope="row">vmr0099_2008_3001_rcca</th><td>8195.664</td><td>0.279</td><td>-0.910</td><td>0.521</td></tr>
+<tr data-hold="vmr0099_2008_3001_rsa"><th class="left" scope="row">vmr0099_2008_3001_rsa</th><td>94.012</td><td>0.264</td><td>-0.119</td><td>0.446</td></tr>
+<tr data-hold="vmr0153_aorta_lt_carotid"><th class="left" scope="row">vmr0153_aorta_lt_carotid</th><td>25.463</td><td>0.916</td><td>2.492</td><td>0.836</td></tr>
+<tr data-hold="vmr0153_aorta_lt_sub"><th class="left" scope="row">vmr0153_aorta_lt_sub</th><td>17.115</td><td>0.920</td><td>2.389</td><td>0.847</td></tr>
+<tr data-hold="vmr0153_aorta_rt_carotid"><th class="left" scope="row">vmr0153_aorta_rt_carotid</th><td>17.111</td><td>0.920</td><td>2.389</td><td>0.847</td></tr>
+<tr data-hold="vmr0157_aorta_lt_carotid"><th class="left" scope="row">vmr0157_aorta_lt_carotid</th><td>12.518</td><td>0.943</td><td>-4.331</td><td>0.874</td></tr>
+<tr data-hold="vmr0157_aorta_lt_sub"><th class="left" scope="row">vmr0157_aorta_lt_sub</th><td>13.818</td><td>0.926</td><td>-3.366</td><td>0.869</td></tr>
+<tr data-hold="vmr0157_aorta_rt_brach"><th class="left" scope="row">vmr0157_aorta_rt_brach</th><td>12.480</td><td>0.943</td><td>-4.331</td><td>0.874</td></tr>
+<tr data-hold="vmr0226_bct"><th class="left" scope="row">vmr0226_bct</th><td>17.171</td><td>0.877</td><td>-4.406</td><td>0.846</td></tr>
+<tr data-hold="vmr0226_left_carotid"><th class="left" scope="row">vmr0226_left_carotid</th><td>12.263</td><td>0.888</td><td>-4.612</td><td>0.859</td></tr>
+<tr data-hold="vmr0226_left_subclavian"><th class="left" scope="row">vmr0226_left_subclavian</th><td>12.220</td><td>0.887</td><td>-4.619</td><td>0.859</td></tr>
+<tr data-hold="vmr0232_lt_carotid"><th class="left" scope="row">vmr0232_lt_carotid</th><td>8.932</td><td>0.950</td><td>-6.197</td><td>0.896</td></tr>
+<tr data-hold="vmr0233_lt_car"><th class="left" scope="row">vmr0233_lt_car</th><td>3557.615</td><td>0.000</td><td>-0.001</td><td>0.005</td></tr>
+<tr data-hold="vmr0233_lt_sub"><th class="left" scope="row">vmr0233_lt_sub</th><td>0.001</td><td>2.486</td><td>-0.016</td><td>1.235</td></tr>
+<tr data-hold="vmr0233_rt_sub"><th class="left" scope="row">vmr0233_rt_sub</th><td>2.346</td><td>0.714</td><td>-0.624</td><td>0.919</td></tr>
+<tr data-hold="vmr0236_lt_car"><th class="left" scope="row">vmr0236_lt_car</th><td>526.914</td><td>0.616</td><td>2.881</td><td>0.683</td></tr>
+<tr data-hold="vmr0236_lt_sub"><th class="left" scope="row">vmr0236_lt_sub</th><td>153.392</td><td>0.976</td><td>-6.295</td><td>0.844</td></tr>
+<tr data-hold="vmr0236_rt_brach"><th class="left" scope="row">vmr0236_rt_brach</th><td>128.337</td><td>0.840</td><td>3.626</td><td>0.787</td></tr>
+<tr data-hold="vmr0237_bct"><th class="left" scope="row">vmr0237_bct</th><td>6.629</td><td>0.948</td><td>3.384</td><td>0.937</td></tr>
+<tr data-hold="vmr0237_lca"><th class="left" scope="row">vmr0237_lca</th><td>21.636</td><td>0.953</td><td>1.962</td><td>0.854</td></tr>
+<tr data-hold="vmr0237_lsa"><th class="left" scope="row">vmr0237_lsa</th><td>21.194</td><td>0.945</td><td>1.984</td><td>0.855</td></tr></tbody></table></div>
+<p>At these bends the raw effect continued beyond the first two steps. The mean-square ratio over the other seven steps was 18.84. This experiment selected one bend on each route. The earlier timing analysis included all common cycles. The <a href="#shaped-feedback">predictive controller comparison</a> used 22 different patients.</p>
+</details>
 <h3>What if the correction fades between frames?</h3>
 <p>At 18 steps, holding the correction reached 39/42 targets. Fixed and adaptive decay each reached 37/42. At equal insertion they reduced RMS acceleration to 59% and 66% of the held value, respectively. Both additional failures with adaptive decay went off route despite smoother motion. Neither planned test of adaptive peak force passed (Holm <i>p</i> = 0.165 against hold and 0.416 against fixed decay).</p>
 <p>Across 20 and 80 mT on these test routes, tracker-assisted one-second hold reached 76/84 versus 78/84 with every-step feedback, meeting the prespecified reach criterion. At two seconds the tracker-assisted observer lowered median lateral error by 28% (95% interval 17% to 43%) and reached 61/84 versus 63/84.</p>
