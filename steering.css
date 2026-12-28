@@ -67,3 +67,7 @@ main [id]{scroll-margin-top:4.5rem}
 }
 @media(min-width:1001px) and (max-width:1430px){.topnav{padding-inline:5vw;column-gap:6px;row-gap:0}.topnav a{padding:4px 11px}}
 @media(max-width:480px){.steering-report .sr-kicker{font-size:12px;letter-spacing:.01em}}
+
+.jump-plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin:16px 0 10px}
+.jump-plots svg{display:block;width:100%;height:auto;max-width:380px;margin:auto}
+@media(max-width:760px){.jump-plots{grid-template-columns:1fr;gap:1rem}}
