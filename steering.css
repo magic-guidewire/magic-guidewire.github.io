@@ -71,3 +71,5 @@ main [id]{scroll-margin-top:4.5rem}
 .jump-plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin:16px 0 10px}
 .jump-plots svg{display:block;width:100%;height:auto;max-width:380px;margin:auto}
 @media(max-width:760px){.jump-plots{grid-template-columns:1fr;gap:1rem}}
+
+.clock-history{margin-block:1rem;padding-block:1rem;border-block:1px solid var(--hair)}.clock-history summary{cursor:pointer;color:var(--blue);font-weight:600}.clock-history summary:hover{text-decoration:underline}.clock-history summary:focus-visible{outline:2px solid var(--water);outline-offset:4px}
